@@ -56,4 +56,12 @@ public class BookRestController {
         }
         return ResponseEntity.notFound().build();
     }
+
+
+    @GetMapping("/by-year/{year:\\d{4}}")
+    public List<Book> getByYear(@PathVariable int year) {
+        return service.findAll(null).stream()
+                .filter(book -> book.year() == year)
+                .toList();
+    }
 }
