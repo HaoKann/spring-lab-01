@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Catalog</title>
+</head>
+<body>
+    <h1>Book Catalog</h1>
+    <div>
+        Logged in as: <b sec:authentication="name">user</b> | 
+        Roles: <span sec:authentication="principal.authorities">[ROLE_USER]</span>
+    </div>
+    <br>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}">Administration</a>
+    <br><br>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Log out</button>
+    </form>
+</body>
+</html>
