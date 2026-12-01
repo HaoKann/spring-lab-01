@@ -28,6 +28,8 @@ public class SecurityConfiguration {
                         .requestMatchers("/books/**").hasRole("ADMIN")
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/catalog/**").authenticated()
+                        .requestMatchers("/", "/login", "/css/**", "/error").permitAll()
+                        .requestMatchers("/api/slow").permitAll()
                         .anyRequest().authenticated()
                 )
                 .httpBasic(Customizer.withDefaults())
